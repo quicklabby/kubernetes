@@ -19,47 +19,47 @@ spec:
         app: unifi
     spec:
       containers:
-      - env:  
+      - name: unifi
+        image: lscr.io/linuxserver/unifi-network-application:latest
+        env:
         - name: PGID
-          value: "1000"    
+          value: "1000"
         - name: PUID
-          value: "1000" 
+          value: "1000"
         - name: MEM_LIMIT
           value: "1024"
         - name: MEM_STARTUP
-          value: "1024" 
+          value: "1024"
         - name: MONGO_PORT
           valueFrom:
             secretKeyRef:
               name: mongodb-secret
-              key: MONGO_PORT            
+              key: MONGO_PORT
         - name: MONGO_USER
           valueFrom:
             secretKeyRef:
-              key: MONGO_USER          
               name: mongodb-secret
+              key: MONGO_USER
         - name: MONGO_PASS
           valueFrom:
             secretKeyRef:
-              key: MONGO_PASS
               name: mongodb-secret
+              key: MONGO_PASS
         - name: MONGO_DBNAME
           valueFrom:
             secretKeyRef:
+              name: mongodb-secret
               key: MONGO_DBNAME
-              name: mongodb-secret   
-        - name: MONGO_AUTHSOURCE      
+        - name: MONGO_AUTHSOURCE
           valueFrom:
             secretKeyRef:
+              name: mongodb-secret
               key: MONGO_AUTHSOURCE
-              name: mongodb-secret  
-        - name: MONGO_HOST      
+        - name: MONGO_HOST
           valueFrom:
             secretKeyRef:
+              name: mongodb-secret
               key: MONGO_HOST
-              name: mongodb-secret  
-        name: unifi
-        image: lscr.io/linuxserver/unifi-network-application:latest                                                                                                                                                                                                                      name: unifi                                                                                                                                                                                                                                     image: linuxserver/unifi-controller:latest
         ports:
         - name: device-comm
           containerPort: 8080
@@ -89,12 +89,12 @@ spec:
           containerPort: 5514
           protocol: UDP
         resources:
-          limits:
-            memory: "900Mi"
-#           cpu: "250m"
           requests:
-            memory: "500Mi"
-#           cpu: "200m"
+            memory: "1Gi"
+            # cpu: "200m"
+          limits:
+            memory: "1536Mi"
+            # cpu: "250m"
         volumeMounts:
         - name: apconfig
           mountPath: /config
