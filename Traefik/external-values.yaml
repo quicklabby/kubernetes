@@ -6,6 +6,7 @@ log:
   level: INFO
 accessLog:
   enabled: true
+  format: common
 
 deployment:
   enabled: true
