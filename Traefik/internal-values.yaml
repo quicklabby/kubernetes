@@ -2,12 +2,12 @@ additionalArguments:
   - "--serversTransport.insecureSkipVerify=true"
   - "--global.sendanonymoususage=false"
   - "--global.checknewversion=false"
+
 log:
   level: INFO
-resources:
-  limits:
-    cpu: "300m"
-    memory: "256Mi"
+accessLog:
+  enabled: true
+  format: common
 
 deployment:
   enabled: true
